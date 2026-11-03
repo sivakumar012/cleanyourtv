@@ -71,7 +71,7 @@ with build-tools 34 (the assistant builds the launcher there).
 Without an assistant, [Doing it by hand](#doing-it-by-hand)
 is the same job, run by you, and it has the install commands.
 
-Any of these work: Claude Code (on [0G Private Computer](https://pc.0g.ai/?utm_source=cleanyourtv&utm_medium=github&utm_campaign=readme) or an [Anthropic plan](https://claude.com/pricing)), [Codex](https://github.com/openai/codex), [Gemini CLI](https://github.com/google-gemini/gemini-cli) or [Antigravity CLI](https://antigravity.google/product/antigravity-cli).
+Any coding assistant with terminal or shell access works.
 
 | Where | What to do |
 |---|---|
@@ -471,7 +471,7 @@ control what goes on your TV. That needs the JDK and Android SDK named there. No
 ## The story
 
 On 17 October 2026 I posted [a before and after](https://x.com/gathint/status/2111379569030939102) of my
-parents' TV, cleaned up by Claude Code over Wi-Fi. It reached 8.6M views, people started doing the same to
+parents' TV, cleaned up by an AI coding assistant over Wi-Fi. It reached 8.6M views, people started doing the same to
 their own TVs, and their replies turned into the lists here: 170+ TV models from 200+ contributors in the
 first four days. The repo was called tv-vibehack until the 19th; old links work.
 

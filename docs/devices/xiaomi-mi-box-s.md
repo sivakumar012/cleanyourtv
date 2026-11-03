@@ -57,7 +57,7 @@ so `config.xml` stays at its defaults.
 
 ## Fourth unit (2026-10-24)
 
-A fourth Mi Box S, done on Windows with Claude and a plain-language version of `PROMPT.md`, no terminal
+A fourth Mi Box S, done on Windows with an AI assistant and a plain-language version of `PROMPT.md`, no terminal
 for the owner. Same build as the first three: `Xiaomi/oneday/oneday:9/PI/3933:user/release-keys`, SDK 28,
 2 GB RAM, 1920x1080 at 320 dpi, 5 GB `/data`. The launcher is 2.6.0 (`0bb7f7ed`); nothing in `launcher/`
 was changed. The theme is [`examples/xiaomi-mi-box-s/theme/`](../../examples/xiaomi-mi-box-s/theme/README.md).

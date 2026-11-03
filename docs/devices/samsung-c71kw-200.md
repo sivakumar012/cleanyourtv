@@ -130,4 +130,4 @@ checks. Later owner observations are identified separately above. The existing
 carrier and package choices were preserved; no new package-disable guidance
 follows from these checks.
 
-AI-assisted with Codex; runtime checks were performed on the physical box.
+AI-assisted; runtime checks were performed on the physical box.

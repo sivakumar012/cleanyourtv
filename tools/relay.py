@@ -2,7 +2,7 @@
 """Forward a port on this computer to the TV's ADB port, for assistants whose sandbox can't reach the network.
 
 Some coding assistants run their commands in a sandbox that may talk to this computer but not to other devices
-on the local network (Claude Code on macOS, where Local Network privacy blocks it). Run this in an ordinary
+on the local network (such as on macOS where Local Network privacy blocks sandboxes). Run this in an ordinary
 terminal, then point the tools at it:
 
     tools/venv/bin/python -I tools/relay.py 192.168.1.50          # leave it running

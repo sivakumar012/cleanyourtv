@@ -2,7 +2,7 @@
 
 The `FPD CG50-C3` is a 50-inch set sold in Canada. The brand is not the builder: `ro.product.model`
 is `EcoTV Pro A`, device `hongkong`, product `FPD_4KHA0`, on a MediaTek SoC. The owner ran
-[`PROMPT.md`](../../PROMPT.md) with Claude Code on Windows 11 (the PowerShell scripts and `tools/tv.py`)
+[`PROMPT.md`](../../PROMPT.md) with an AI coding assistant on Windows 11 (the PowerShell scripts and `tools/tv.py`)
 and reports that the debloat, the launcher install, the HOME handover, the remote remap and AdGuard
 Private DNS all worked, with ADB closed at the end.
 

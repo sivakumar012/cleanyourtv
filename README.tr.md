@@ -72,7 +72,7 @@ platform 34 bulunması gerekir (asistan başlatıcıyı orada derler).
 Asistan olmadan [Elle yapmak](#elle-yapmak) aynı iştir, yalnızca siz çalıştırırsınız; kurulum
 komutları da oradadır.
 
-Şunların hepsi çalışır: Claude Code ([0G Private Computer](https://pc.0g.ai/?utm_source=cleanyourtv&utm_medium=github&utm_campaign=readme) veya bir [Anthropic planı](https://claude.com/pricing) üzerinde), [Codex](https://github.com/openai/codex), [Gemini CLI](https://github.com/google-gemini/gemini-cli) veya [Antigravity CLI](https://antigravity.google/product/antigravity-cli).
+Terminal veya kabuk erişimi olan herhangi bir kodlama asistanı çalışır.
 
 | Nerede | Ne yapılır |
 |---|---|
@@ -473,7 +473,7 @@ siz kontrol edersiniz. Bunun için orada adı geçen JDK ve Android SDK gerekir.
 
 ## Hikâye
 
-17 Ekim 2026'da annemle babamın TV'sinin, Claude Code ile Wi-Fi üzerinden temizlenmiş
+17 Ekim 2026'da annemle babamın TV'sinin, bir yapay zeka asistanı ile Wi-Fi üzerinden temizlenmiş
 [önce ve sonra hâlini](https://x.com/gathint/status/2111379569030939102) paylaştım. 8,6 milyon görüntülenmeye
 ulaştı, insanlar aynısını kendi TV'lerine yapmaya başladı ve yanıtları buradaki listelere dönüştü: ilk dört günde
 200'den fazla katkıda bulunandan 170'ten fazla TV modeli. Depo 19 Ekim'e kadar tv-vibehack adını taşıyordu; eski

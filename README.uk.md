@@ -72,7 +72,7 @@ platform 34 із build-tools 34 (там асистент збирає лонче
 Без асистента [Зробити вручну](#зробити-вручну) — це та сама робота, виконана вами, і там є команди
 встановлення.
 
-Підійде будь-що з цього: Claude Code (на [0G Private Computer](https://pc.0g.ai/?utm_source=cleanyourtv&utm_medium=github&utm_campaign=readme) або з [тарифом Anthropic](https://claude.com/pricing)), [Codex](https://github.com/openai/codex), [Gemini CLI](https://github.com/google-gemini/gemini-cli) чи [Antigravity CLI](https://antigravity.google/product/antigravity-cli).
+Підійде будь-який помічник з доступом до термінала чи командного рядка.
 
 | Де | Що робити |
 |---|---|
@@ -470,7 +470,7 @@ TV_HOST=192.168.1.50 tools/venv/bin/python -I tools/check.py examples/<your tv>/
 ## Історія
 
 17 жовтня 2026 року я опублікував [«до» і «після»](https://x.com/gathint/status/2111379569030939102) телевізора
-своїх батьків, очищеного Claude Code через Wi-Fi. Це зібрало 8,6 млн переглядів, люди почали робити те саме
+своїх батьків, очищеного ШІ-помічником через Wi-Fi. Це зібрало 8,6 млн переглядів, люди почали робити те саме
 зі своїми телевізорами, і їхні відповіді перетворилися на списки тут: 170+ моделей телевізорів від 200+
 учасників за перші чотири дні. До 19-го репозиторій називався tv-vibehack; старі посилання працюють.
 

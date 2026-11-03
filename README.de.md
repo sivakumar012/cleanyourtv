@@ -69,7 +69,7 @@ Die drei Schritte unten sind für einen Coding-Assistenten geschrieben: der Comp
 der Fernseher, mit einer Shell darauf. Ohne Assistenten ist [Von Hand](#von-hand) dieselbe Arbeit,
 von dir ausgeführt.
 
-Jedes davon geht: Claude Code (auf [0G Private Computer](https://pc.0g.ai/?utm_source=cleanyourtv&utm_medium=github&utm_campaign=readme) oder einem [Anthropic-Tarif](https://claude.com/pricing)), [Codex](https://github.com/openai/codex), [Gemini CLI](https://github.com/google-gemini/gemini-cli) oder [Antigravity CLI](https://antigravity.google/product/antigravity-cli).
+Jeder Programmierassistent mit Terminal- oder Shell-Zugriff funktioniert.
 
 | Wo | Was zu tun ist |
 |---|---|
@@ -440,7 +440,7 @@ bestimmst, was auf deinen Fernseher kommt. Keine vorgebauten Binärdateien.
 ## Die Geschichte
 
 Am 17. Oktober 2026 habe ich [ein Vorher und Nachher](https://x.com/gathint/status/2111379569030939102) des
-Fernsehers meiner Eltern gepostet, aufgeräumt von Claude Code über WLAN. Es erreichte 8,6 Millionen Aufrufe, Leute haben dasselbe mit
+Fernsehers meiner Eltern gepostet, aufgeräumt von einem KI-Assistenten über WLAN. Es erreichte 8,6 Millionen Aufrufe, Leute haben dasselbe mit
 ihren eigenen Fernsehern gemacht, und ihre Antworten wurden zu den Listen hier: über 170 TV-Modelle von über 200 Mitwirkenden in den
 ersten vier Tagen. Das Repo hieß bis zum 19. tv-vibehack; alte Links funktionieren.
 

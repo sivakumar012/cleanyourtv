@@ -47,7 +47,7 @@
 ## クイックスタート
 
 テレビと同じネットワークにつながったパソコンと、ターミナルのコマンドを実行できるコーディングアシスタントが必要です。
-たとえば [Claude Code](https://claude.com/product/claude-code)、[Codex](https://github.com/openai/codex)、
+たとえばシェルアクセスを持つAIプログラミングアシスタント、
 [Gemini CLI](https://github.com/google-gemini/gemini-cli) などです。
 
 | ステップ | やること |

@@ -1,7 +1,7 @@
 # tools/relay.py
 
 Forwards a port on this computer to the TV's ADB port. Use it when your coding assistant runs its commands in
-a sandbox that can reach this computer but not other devices on your network. Claude Code on macOS is the
+a sandbox that can reach this computer but not other devices on your network. A sandboxed coding assistant on macOS is the
 usual case: Local Network privacy blocks its sandbox, so `tools/tv.py` times out or says "No route to host"
 even though the TV answers from an ordinary terminal.
 

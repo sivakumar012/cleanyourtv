@@ -64,7 +64,7 @@ telefoni Android, Mac e Windows, create da sviluppatori indipendenti: mostrano p
 le app. Con un computer puoi anche fare gli stessi passi a mano: vedi [Fai da te](#fai-da-te).
 
 Con l'assistente ti servono un computer sulla stessa rete della TV e un assistente di programmazione che sappia eseguire comandi da
-terminale, per esempio [Claude Code](https://claude.com/product/claude-code), [Codex](https://github.com/openai/codex)
+terminale, come un assistente di programmazione AI con accesso alla shell
 o [Gemini CLI](https://github.com/google-gemini/gemini-cli).
 
 | Passo | Cosa fare |

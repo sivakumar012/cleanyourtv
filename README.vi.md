@@ -47,7 +47,7 @@ trình kiểm tra TV thật trước, rồi hỏi bạn đang dùng những ứn
 ## Bắt đầu nhanh
 
 Bạn cần một máy tính nối cùng mạng với TV và một trợ lý lập trình chạy được lệnh terminal, ví dụ
-[Claude Code](https://claude.com/product/claude-code), [Codex](https://github.com/openai/codex) hoặc
+trợ lý lập trình AI có quyền truy cập shell hoặc
 [Gemini CLI](https://github.com/google-gemini/gemini-cli).
 
 | Bước | Làm gì |

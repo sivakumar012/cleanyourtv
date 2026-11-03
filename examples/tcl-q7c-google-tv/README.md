@@ -300,7 +300,7 @@ removed the paired computer, switched Wireless debugging and USB debugging off, 
 
 ## Third unit: 55Q6C (Vietnam, Wi-Fi)
 
-One owner's session on 2026-10-23, following [`PROMPT.md`](../../PROMPT.md) on macOS with Claude Code. `tools/tv.py
+One owner's session on 2026-10-23, following [`PROMPT.md`](../../PROMPT.md) on macOS with an AI assistant. `tools/tv.py
 --probe` reported `Smart TV Pro`, device `G08`, Android 14 (SDK 34), `tcl9618-user 14 UTT2.250416.001 AU02
 release-keys` and `ro.adb.secure = 1`: the same pair as this folder.
 
@@ -474,7 +474,7 @@ launcher (launcherx and setupwraith off). This set is the source of the groups m
 
 ## Sixth unit: 55C69K (Europe, Wi-Fi)
 
-One owner's session on 2026-10-26, following [`PROMPT.md`](../../PROMPT.md) on Windows 11 with Claude Code and the
+One owner's session on 2026-10-26, following [`PROMPT.md`](../../PROMPT.md) on Windows 11 with an AI assistant and the
 repo's PowerShell tools (`tools/disable.ps1`, `launcher/build-and-install.ps1`; no platform-tools `adb`). Same pair as
 this folder, so `debloat.txt` here is the list to run; this section records the deltas.
 

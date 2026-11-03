@@ -35,7 +35,7 @@
 
 ## 快速开始
 
-准备一台与电视连接同一局域网的电脑，以及可以运行终端命令的编程助手，例如 [Claude Code](https://claude.com/product/claude-code)、[Codex](https://github.com/openai/codex) 或 [Gemini CLI](https://github.com/google-gemini/gemini-cli)。
+准备一台与电视连接同一局域网的电脑，以及可以运行终端命令的 AI 编程助手。
 
 | 步骤 | 操作 |
 |---|---|
