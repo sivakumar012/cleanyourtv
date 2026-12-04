@@ -165,6 +165,14 @@ final class WallpaperPlayer {
         decoder.shutdownNow();
     }
 
+    void next() {
+        if (!active || closed || loading || files.size() < 2) return;
+        List<File> playable = playable();
+        File next = WallpaperRotation.next(playable, displayed);
+        if (next == null || next.getName().equals(displayed)) return;
+        loadImage(next, displayed, 0);
+    }
+
     void update() {
         if (!active || closed || loading || files.isEmpty()) return;
         String previous = preferences.getString("image", "");
@@ -176,7 +184,10 @@ final class WallpaperPlayer {
             selected = WallpaperRotation.pick(playable, previous, order, random);
         }
         if (selected == null || selected.getName().equals(displayed)) return;
-        File next = selected;
+        loadImage(selected, previous, changed);
+    }
+
+    private void loadImage(File next, String previous, long changed) {
         loading = true;
         decoder.execute(() -> {
             Bitmap bitmap = decode(next);
