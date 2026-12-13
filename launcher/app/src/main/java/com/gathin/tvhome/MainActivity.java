@@ -1187,6 +1187,10 @@ public class MainActivity extends Activity implements AppAdapter.TileListener {
         reloadApps(animate, rebuild, true);
     }
 
+    private final java.util.concurrent.ExecutorService tileLoader =
+            java.util.concurrent.Executors.newSingleThreadExecutor();
+    private int tileLoadGeneration;
+
     /**
      * @param entrance false puts focus back as an animated reload would, without replaying the tiles' entrance:
      *                 on a return to the same tiles it would only mark a change that didn't happen.
@@ -1210,7 +1214,16 @@ public class MainActivity extends Activity implements AppAdapter.TileListener {
             heroArt.animate().cancel();
             heroArt.setAlpha(0f);
         }
-        if (rebuild) reloadTiles();
+        if (rebuild) {
+            reloadTilesAsync(animate, entrance, restoreFocus, restoreLibrary, returnKey, returnSlot);
+            return;
+        }
+        finishReloadApps(animate, false, entrance, restoreFocus, restoreLibrary, returnKey, returnSlot);
+    }
+
+    private void finishReloadApps(boolean animate, boolean rebuild, boolean entrance,
+                                  boolean restoreFocus, boolean restoreLibrary,
+                                  String returnKey, int returnSlot) {
         if (animate && entrance && animations && !reducedMotion) {
             grid.scheduleLayoutAnimation();
             // A rebuild redraws the grid anyway; without one the entrance needs a draw to start.
@@ -1234,6 +1247,35 @@ public class MainActivity extends Activity implements AppAdapter.TileListener {
         }
     }
 
+    private void reloadTilesAsync(boolean animate, boolean entrance, boolean restoreFocus,
+                                  boolean restoreLibrary, String returnKey, int returnSlot) {
+        if (reordering) endReorder();
+        final int gen = ++tileLoadGeneration;
+        heroArtCache.clear();
+        heroArtKey = null;
+        final int prevSeq = packageSequence;
+        tileLoader.execute(() -> {
+            final List<Cards.Card> none = Collections.emptyList();
+            final List<ResolveInfo> leanback = getPackageManager().queryIntentActivities(
+                    new Intent(Intent.ACTION_MAIN).addCategory(Intent.CATEGORY_LEANBACK_LAUNCHER), 0);
+            final List<Cards.Card> discoveredCards = moduleCards ? CardFeature.run(() -> Cards.discover(
+                    this, hiddenApps, () -> Cards.load(Cards.storeFile(this)), leanback), none) : none;
+            final List<Cards.Card> shownCards = discoveredCards.isEmpty()
+                    ? none : CardFeature.run(() -> Cards.shown(discoveredCards), none);
+            final AppAdapter.LoadResult result = adapter.buildEntries(shownCards, leanback);
+            final int nextSeq = currentPackageSequence(prevSeq);
+            handler.post(() -> {
+                if (isFinishing() || isDestroyed() || gen != tileLoadGeneration) return;
+                cards = discoveredCards;
+                adapter.applyLoadedEntries(result);
+                lastFocusedKey = returnKey;
+                lastFocused = returnSlot;
+                packageSequence = nextSeq;
+                finishReloadApps(animate, true, entrance, restoreFocus, restoreLibrary, returnKey, returnSlot);
+            });
+        });
+    }
+
     /** True when PackageManager reports apps changed since the last rebuild (one binder call). */
     private boolean packagesChangedSinceRebuild() {
         ChangedPackages changed = getPackageManager().getChangedPackages(packageSequence);
@@ -1251,6 +1293,7 @@ public class MainActivity extends Activity implements AppAdapter.TileListener {
      * ones and cards stay off for this process.
      */
     private void reloadTiles() {
+        ++tileLoadGeneration;
         if (reordering) endReorder();   // an app installed or removed while reordering: keep the order so far
         // Read these before reload(): rebinding can move focus to the first tile and overwrite them.
         final String returnKey = lastFocusedKey;
@@ -1377,6 +1420,7 @@ public class MainActivity extends Activity implements AppAdapter.TileListener {
     @Override
     protected void onDestroy() {
         super.onDestroy();
+        tileLoader.shutdownNow();
         RemoteKeys.release(this);
         cancelHoldOk();
         if (gameDay != null) gameDay.shutdown();
