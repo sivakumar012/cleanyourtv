@@ -163,13 +163,14 @@ class ArgumentTest(unittest.TestCase):
 class OutputArgumentTest(unittest.TestCase):
     def assert_rejected_before_trace_work(self, argv, out, flag):
         # Another test's unclosed file can be finalised mid-call; its ResourceWarning would then be stderr's last line.
-        with (warnings.catch_warnings(action="ignore", category=ResourceWarning),
+        with (warnings.catch_warnings(),
               mock.patch.dict(sys.modules, {"PIL": None, "perfetto": None}),
               mock.patch.object(flamechart.trace_report, "opener") as opener,
               mock.patch.object(flamechart.trace_report, "expand") as expand,
               mock.patch("builtins.__import__", wraps=__import__) as imports,
               contextlib.redirect_stderr(io.StringIO()) as err,
               self.assertRaises(SystemExit) as caught):
+            warnings.simplefilter("ignore", ResourceWarning)
             flamechart.main(argv)
         self.assertEqual(caught.exception.code, 2)
         self.assertIn(flag, err.getvalue().splitlines()[-1])

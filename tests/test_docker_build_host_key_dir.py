@@ -53,7 +53,7 @@ BASH = shutil.which("bash") or ""
 
 # A stand-in docker: it appends the arguments it was given to $DOCKER_LOG and answers every call 0, so a
 # run that reaches docker at all is visible in the log even though nothing is built.
-STUB = '''#!{python}
+STUB = '''#!/usr/bin/env python3
 import json, os, sys
 with open(os.environ["DOCKER_LOG"], "a", encoding="utf-8") as handle:
     handle.write(json.dumps(sys.argv[1:]) + "\\n")

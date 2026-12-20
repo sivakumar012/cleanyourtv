@@ -57,7 +57,7 @@ REDIRECT = re.compile(r"\*>\s*\S|(?:^|[^0-9])2>\s*[&$]|&>\s*[12]")
 # A stand-in docker: it writes the arguments it was given to $DOCKER_LOG, answers `image inspect` from
 # $DOCKER_IMAGE_STATE, and answers `build`/`run` with the status it is given. An absent image writes to
 # stderr, as docker does - that line is the one PowerShell 5.1 turned into an error record.
-STUB = '''#!{python}
+STUB = '''#!/usr/bin/env python3
 import json, os, sys
 with open(os.environ["DOCKER_LOG"], "a", encoding="utf-8") as handle:
     handle.write(json.dumps(sys.argv[1:]) + "\\n")

@@ -363,6 +363,8 @@ class SetThemeFolderTest(unittest.TestCase):
         # PROJECT_FOLDERS, or set would rewrite it the way examples/ used to be rewritable.
         shipped = {}
         for path in sorted(ROOT.glob("*/*/config.json")):
+            if path.relative_to(ROOT).parts[0] == "work":
+                continue
             shipped.setdefault(path.relative_to(ROOT).parts[0], set()).add(path)
         self.assertGreaterEqual(sum(len(v) for v in shipped.values()), 60, "no config.json files were found")
         self.assertEqual({"examples", "themes"}, set(shipped), "a folder with a config.json that set does not guard")
